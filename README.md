@@ -61,14 +61,11 @@ cd avukat-erp
 
 2. Backend Kurulumu
 Backend klasörüne gidin ve paketleri yükleyin:
-
-Bash
-
 cd avukat-erp-backend
 npm install
 Ana dizinde .env dosyası oluşturun ve aşağıdaki ayarları kendi sisteminize göre düzenleyin:
 
-Kod snippet'i
+
 
 # Veritabanı Bağlantısı (PostgreSQL)
 DATABASE_URL="postgresql://kullanici_adi:sifre@localhost:5432/avukat_erp_db?schema=public"
@@ -84,22 +81,18 @@ MAIL_PASS="gmail_uygulama_sifresi"
 PORT=3000
 Veritabanı tablolarını oluşturun ve sunucuyu başlatın:
 
-Bash
-
 npx prisma db push
 npm run dev
+
+
 3. Frontend Kurulumu
 Yeni bir terminal açın, Frontend klasörüne gidin ve paketleri yükleyin:
-
-Bash
 
 cd ../avukat-erp-frontend
 npm install
 Uygulamayı başlatın:
-
-Bash
-
 npm run dev
+
 Tarayıcınızda http://localhost:5173 adresine giderek uygulamayı kullanabilirsiniz.
 
 🤝 İletişim
