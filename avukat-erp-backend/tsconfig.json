@@ -1,0 +1,25 @@
+{
+    "compilerOptions": {
+        "target": "es2020", /* Modern JS çıktısı */
+        "module": "commonjs", /* Node.js modül sistemi */
+        "lib": [
+            "es2020"
+        ],
+        "outDir": "./dist", /* Derlenen dosyalar buraya gidecek */
+        "rootDir": "./src", /* Kaynak kodlarımız burada */
+        "strict": true, /* Sıkı tip kontrolü (Hata yapmanı engeller) */
+        "esModuleInterop": true,
+        "skipLibCheck": true,
+        "forceConsistentCasingInFileNames": true,
+        "typeRoots": [
+            ".node_modules/@types",
+            "./src/types"
+        ]
+    },
+    "include": [
+        "src/**/*"
+    ],
+    "exclude": [
+        "node_modules"
+    ]
+}

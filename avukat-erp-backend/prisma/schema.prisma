@@ -1,0 +1,123 @@
+// prisma/schema.prisma
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// 1. AVUKAT (Kullanıcı) - ARTIK UUID
+model User {
+  id        String   @id @default(uuid())
+  email     String   @unique
+  password  String   
+  fullName  String
+  phone     String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  notificationHour Int      @default(9) // Örn: 9 (Sabah 9'da mail isterim)
+
+  notifications    Notification[]
+  clients   Client[]
+  cases     Case[]
+  tasks     Task[]
+  documents        Document[]
+}
+
+// 2. MÜVEKKİL
+model Client {
+  id        String   @id @default(uuid()) // UUID
+  fullName  String
+  phone     String?
+  email     String?
+  address   String?
+  type      ClientType @default(INDIVIDUAL)
+  createdAt DateTime @default(now())
+
+  // İlişki tipi String oldu
+  userId    String      
+  user      User     @relation(fields: [userId], references: [id])
+  cases     Case[]
+}
+
+// 3. DAVA / DOSYA
+model Case {
+  id          String   @id @default(uuid()) // UUID
+  title       String   
+  fileNumber  String?  
+  court       String?  
+  status      CaseStatus @default(OPEN)
+  description String?
+  startDate   DateTime?
+  
+  // İlişki tipleri String oldu
+  userId      String      
+  user        User     @relation(fields: [userId], references: [id])
+  clientId    String      
+  client      Client   @relation(fields: [clientId], references: [id])
+  tasks       Task[]   
+  documents   Document[]
+}
+
+// 4. GÖREVLER
+model Task {
+  id           String   @id @default(uuid()) // UUID
+  title        String
+  description  String?
+  isCompleted  Boolean  @default(false)
+  
+  dueDate      DateTime? 
+  
+  isNotified   Boolean   @default(false)
+
+  // İlişki tipleri String oldu
+  userId       String
+  user         User     @relation(fields: [userId], references: [id])
+  
+  caseId       String?     
+  case         Case?    @relation(fields: [caseId], references: [id])
+}
+
+// hatırlatma tablosu
+model Notification {
+  id        String   @id @default(uuid())
+  type      String   // "1_WEEK_LEFT", "3_DAYS_LEFT", "DUE_DATE"
+  sendAt    DateTime // Mailin atılacağı tarih ve saat
+  isSent    Boolean  @default(false)
+  
+  userId    String
+  user      User     @relation(fields: [userId], references: [id])
+  
+  
+  title     String   
+  message   String
+}
+
+model Document {
+  id        String   @id @default(uuid())
+  fileName  String   // Örn: "dilekce.pdf"
+  filePath  String   // Örn: "uploads/123-dilekce.pdf"
+  fileType  String   // Örn: "application/pdf"
+  createdAt DateTime @default(now())
+
+  // İlişkiler
+  caseId    String
+  case      Case     @relation(fields: [caseId], references: [id])
+
+  uploadedById String
+  uploadedBy   User   @relation(fields: [uploadedById], references: [id])
+}
+enum ClientType {
+  INDIVIDUAL 
+  CORPORATE  
+}
+
+enum CaseStatus {
+  OPEN
+  CLOSED
+  ARCHIVED
+  PENDING
+}
